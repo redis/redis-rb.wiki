@@ -3,3 +3,15 @@ On top of the dependcies mentioned in the README, Make sure that you run:
 <code>
 gem install redis
 </code>
+
+To install the redis gem.
+
+To run the examples in the /examples directory simply start the server with:
+
+**Mac OSX**
+
+<code>
+$ redis-server
+</code>
+
+If you do not specify a custom __conf__ file, redis will use the default that gets installed to /etc/redis.conf.  If everything works okay the __redis-server__ should start on the default port of 6379.
