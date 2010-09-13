@@ -1,0 +1,5 @@
+On top of the dependcies mentioned in the README, Make sure that you run:
+
+<code>
+gem install redis
+</code>
