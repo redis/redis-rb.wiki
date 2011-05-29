@@ -1,1 +1,2 @@
 Welcome to the redis-rb wiki!
+My test you can delete it.
