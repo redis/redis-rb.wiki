@@ -13,3 +13,6 @@ _Counters:_
 redis.decr("couch_db")                       # => -1
 redis.incrby("redis_db", 99)                 # => 100
 redis.decrby("couch_db", -101)               # => 100</code></pre>
+
+_Expiration:_
+<pre><code>redis.expire("redis_db", 100)                # => true</code></pre>
