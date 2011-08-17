@@ -1,4 +1,4 @@
-***Ruby client library for redis***
+**Ruby client library for redis**
 
 _Start:_
 <pre><code>require "redis"
