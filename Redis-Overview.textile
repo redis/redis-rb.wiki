@@ -1,0 +1,7 @@
+**Disk-backed in-memory database**
+
+* Very fast, key / value, NoSQL store
+* Implementation: C/C++
+* Communication protocol: Telnet
+* Replication: Master / slave
+* Usage: For rapidly changing data with a foreseeable database size (should fit mostly in memory)
