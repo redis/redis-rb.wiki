@@ -3,10 +3,11 @@
 * Very fast, key / value, NoSQL store
 * Implementation:         C / C++
 * Communication protocol: Telnet
-* Replication:            master-slave
-* Atomic operations:      yes
-* Expiration:             yes
-* Usage: rapidly changing data with a foreseeable database size (should fit mostly in memory)
+* Persistence:            Snapshotting, AOF
+* Replication:            Master-Slave
+* Atomic operations:      Yes
+* Expiration:             Yes
+* Usage: Rapidly changing data with a foreseeable database size (should fit mostly in memory)
 * License:                BSD
 * Authors:                Salvatore Sanfilippo, Pieter Noordhuis
 * Main site:              "http://redis.io":http://redis.io
