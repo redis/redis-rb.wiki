@@ -2,17 +2,25 @@
 
 _Start:_
 <pre><code>require "redis"
-redis = Redis.new</code></pre>
+r = Redis.new</code></pre>
 
 _Keys:_
-<pre><code>redis.set("redis_db", "great k / v storage") # => OK
-redis.get("redis_db")                        # => "great k / v storage"</code></pre>
+<pre><code>r.set("redis_db", "great k / v storage")             # => OK
+r.get("redis_db")                                    # => "great k / v storage"</code></pre>
 
 _Counters:_
-<pre><code>redis.incr("redis_db")                       # => 1
-redis.decr("couch_db")                       # => -1
-redis.incrby("redis_db", 99)                 # => 100
-redis.decrby("couch_db", -101)               # => 100</code></pre>
+<pre><code>r.incr("redis_db")                                   # => 1
+r.decr("couch_db")                                   # => -1
+r.incrby("redis_db", 99)                             # => 100
+r.decrby("couch_db", -101)                           # => 100</code></pre>
 
 _Expiration:_
-<pre><code>redis.expire("redis_db", 100)                # => true</code></pre>
+<pre><code>r.expire("redis_db", 100)                            # => true
+r.expireat("redis_db", Time.now.to_i + 30)           # expire in 30 seconds</code></pre>
+
+_Hashes:_
+<pre><code>r.hset("hash_dt", "key1", true)                      # => true
+r.hget("hash_dt", "key1")                            # => "true"
+r.hmset("hash_dt", :key2, "value2", :key3, "value3") # => OK
+r.hvals("hash_dt")                                   # => ["true", "value2", "value3"]
+r.hlen("hash_dt")                                    # => 3</code></pre>
