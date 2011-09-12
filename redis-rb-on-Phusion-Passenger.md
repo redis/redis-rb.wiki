@@ -4,7 +4,6 @@ Because of the _fork()_ nature of Passenger, you might accidentally share the ex
 * User X on worker A might accidentally do unexpected things on User Y's stuff on worker B. For more details, visit [12.3.1. Example 1: Memcached connection sharing (harmful)](http://modrails.com/documentation/Users%20guide%20Apache.html)
 
 * If you set your Redis to never disconnect clients(_timeout 0_), your workers will hold on to that open connection forever. And that may not be desirable.
-
 ### Solution:
 You need to re-establish Redis connection when a new Passenger worker is created. See code example below:
 
