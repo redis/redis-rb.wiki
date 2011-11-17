@@ -6,7 +6,7 @@ Because of the _fork()_ nature of Passenger, you might accidentally share the ex
 * If you set your Redis to never disconnect clients(_timeout 0_), your workers will hold on to that open connection forever. And that may not be desirable.
 
 ### Solution:
-You need to re-establish Redis connection when a new Passenger worker is created. See code example below:
+You need to re-establish Redis connection when a new Passenger worker is created. See code example below (add to e.g. environment.rb):
 
     if defined?(PhusionPassenger)
       PhusionPassenger.on_event(:starting_worker_process) do |forked|
