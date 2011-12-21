@@ -24,3 +24,9 @@ r.hget("hash_dt", "key1")                            # => "true"
 r.hmset("hash_dt", :key2, "value2", :key3, "value3") # => OK
 r.hvals("hash_dt")                                   # => ["true", "value2", "value3"]
 r.hlen("hash_dt")                                    # => 3</code></pre>
+
+_Limit & Offset:_
+<pre><code>r.zrangebyscore("key", "-inf", "+inf", :limit => [0, 1])</code></pre>
+
+_WITHSCORES:_
+<pre><code>r.zrangebyscore("key", "-inf", "+inf", :with_scores => true)</code></pre>
