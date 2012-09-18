@@ -22,3 +22,5 @@ You need to re-establish Redis connection when a new Passenger worker is created
         end
       end
     end
+
+**About this issue**: it should no longer happen when you use redis-rb 3.0. Starting with that version, redis-rb will complain when you try to reuse a connection across processes, and it has primitive protection against multi-threading issues with a lock around every call.
