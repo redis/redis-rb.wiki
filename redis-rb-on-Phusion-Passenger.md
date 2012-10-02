@@ -14,7 +14,7 @@ You need to re-establish Redis connection when a new Passenger worker is created
         if forked
           # Re-establish redis connection
           require 'redis'
-          redis_config = YAML.load_file("#{Rails.root.to_s}/config/redis.yml")[Rails.env]
+          redis_config = YAML.load_file(Rails.root.join('config', 'redis.yml'))[Rails.env]
 
           # The important two lines
           $redis.client.disconnect
