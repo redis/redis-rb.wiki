@@ -6,7 +6,9 @@ r = Redis.new</code></pre>
 
 _Keys:_
 <pre><code>r.set("redis_db", "great k / v storage")             # => OK
-r.get("redis_db")                                    # => "great k / v storage"</code></pre>
+r.get("redis_db")                                    # => "great k / v storage"
+r.keys                                               # => ["redis_db"] 
+</code></pre>
 
 _Counters:_
 <pre><code>r.incr("redis_db")                                   # => 1
