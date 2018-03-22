@@ -20,6 +20,9 @@ _Expiration:_
 <pre><code>r.expire("redis_db", 100)                            # => true
 r.expireat("redis_db", Time.now.to_i + 30)           # expire in 30 seconds</code></pre>
 
+_Delete:_
+<pre><code>r.del("redis_db")                         # => 1</code></pre>
+
 _Hashes:_
 <pre><code>r.hset("hash_dt", "key1", true)                      # => true
 r.hget("hash_dt", "key1")                            # => "true"
