@@ -39,3 +39,5 @@ Redis::CommandError (CROSSSLOT Keys in request don't hash to the same slot)
 irb(main):004:0> redis.mget('{key}1', '{key}2')
 => [nil, nil]
 ```
+
+The cluster mode supporting is not related `Redis::Distributed`. `Redis::Distributed` is [client side consistent hashing](https://redis.io/topics/partitioning#clients-supporting-consistent-hashing). It is used with normal mode Redis.
