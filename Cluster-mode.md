@@ -24,6 +24,12 @@ nodes = (7000..7005).map { |port| "redis://127.0.0.1:#{port}" }
 Redis.new(cluster: nodes, replica: true)
 ```
 
+You are able to specify cluster option with others.
+
+```ruby
+Redis.new(cluster: %w[redis://127.0.0.1:7000], timeout: 0.1)
+```
+
 The client automatically reconnects when failover is occurred. The client supports redirection of during resharding.
 
 You should handle to effect to same node if you using multiple keys in multiple key allowed commands, transaction, and pipelining. You are able to use [Hash Tag](https://redis.io/topics/cluster-spec#keys-distribution-model).
