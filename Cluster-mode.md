@@ -25,3 +25,17 @@ Redis.new(cluster: nodes, replica: true)
 The client automatically reconnects when failover is occurred. The client supports redirection of during resharding.
 
 You should handle to effect to same node if you using multiple keys in multiple key allowed commands, transaction, and pipelining. You are able to use [Hash Tag](https://redis.io/topics/cluster-spec#keys-distribution-model).
+
+```
+irb(main):001:0> require 'redis'
+=> true
+
+irb(main):002:0> redis = Redis.new(cluster: %w[redis://127.0.0.1:7000])
+=> #<Redis client v4.0.3 for redis://127.0.0.1:7000/0 redis://127.0.0.1:7001/0 redis://127.0.0.1:7002/0>
+
+irb(main):003:0> redis.mget(:key1, :key2)
+Redis::CommandError (CROSSSLOT Keys in request don't hash to the same slot)
+
+irb(main):004:0> redis.mget('{key}1', '{key}2')
+=> [nil, nil]
+```
