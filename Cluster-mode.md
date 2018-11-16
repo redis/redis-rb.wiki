@@ -1,4 +1,6 @@
-My English is too bad. I don't speak English very well. Let me try to write `README` on here before real `README.md`. To deal with Redis Cluster mode is related version `4.1.0.beta1`.
+My English is too bad. I don't speak English very well. Let me try to write `README` on here before real `README.md`.
+
+To deal with Redis Cluster mode is related version `4.1.0.beta1`. We are waiting for real world experiences. I am using the cluster mode in production environment since 2018-08. It works.
 
 ## Cluster mode support
 
