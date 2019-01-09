@@ -1,17 +1,14 @@
-My English is too bad. I don't speak English very well. Let me try to write `README` on here before real `README.md`.
-
-To deal with Redis Cluster mode is related version `4.1.0.beta1`. We are waiting for real world experiences. I am using the cluster mode in production environment since 2018-08. It works.
-
 ## Cluster mode support
 
-The client is able to use [Redis Cluster](https://redis.io/topics/cluster-spec). You are able to specify start-up nodes.
+The client's version `4.1.0` and more is able to use [Redis Cluster](https://redis.io/topics/cluster-spec).
 
 ```ruby
+# You are able to specify start-up nodes.
 nodes = (7000..7005).map { |port| "redis://127.0.0.1:#{port}" }
 redis = Redis.new(cluster: nodes)
 ```
 
-You are able to specify one node. The client internally get available nodes by [CLUSTER NODES](https://redis.io/commands/cluster-nodes) command.
+You are able to specify single node because the client internally get available nodes by [CLUSTER NODES](https://redis.io/commands/cluster-nodes) command.
 
 ```ruby
 redis = Redis.new(cluster: %w[redis://127.0.0.1:7000])
@@ -44,4 +41,4 @@ redis.mget('{key}1', '{key}2')
 #=> [nil, nil]
 ```
 
-The cluster mode supporting is not related `Redis::Distributed`. `Redis::Distributed` is [client side consistent hashing](https://redis.io/topics/partitioning#clients-supporting-consistent-hashing). It is used with normal mode Redis.
+The cluster mode supporting is not related `Redis::Distributed`. It is used with normal mode Redis as cache store. [Clients Supporting Consistent Hashing](https://redis.io/topics/partitioning#clients-supporting-consistent-hashing)
