@@ -41,4 +41,4 @@ redis.mget('{key}1', '{key}2')
 #=> [nil, nil]
 ```
 
-The cluster mode supporting is not related `Redis::Distributed`. It is used with normal mode Redis as cache store. [Clients Supporting Consistent Hashing](https://redis.io/topics/partitioning#clients-supporting-consistent-hashing)
+The cluster mode supporting is not related `Redis::Distributed`. It is used with normal mode Redis as cache store (see [partitioning](https://redis.io/topics/partitioning)).
