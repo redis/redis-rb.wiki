@@ -1,4 +1,4 @@
-Beginning in Redis 5.0, Redis no longer has a mechanism for managing a global connection.
+Beginning in Redis 5.0, with the removal of Redis.current, Redis no longer provides a mechanism for managing a global connection
 
 It is expected that end-users implement their own mechanism such as this 'RedisConnection' utility function
 
