@@ -1,4 +1,6 @@
-Beginning in Redis 5.0, with the removal of Redis.current, Redis no longer provides a mechanism for managing a global connection
+Beginning in Redis 5.0, with the removal of `Redis.current`, Redis no longer provides a mechanism for managing a global connection.
+
+Back when `Redis.current` was introduced, Ruby applications were rarely using threads, so a single global client made some things simpler. But most modern applications now use threads, so having a single client is an anti-pattern.
 
 It is expected that end-users implement their own mechanism such as this 'RedisConnection' utility function
 
@@ -29,3 +31,5 @@ module RedisConnection
   end
 end
 ```
+
+And that ideally they'd use https://rubygems.org/gems/connection_pool. See: https://github.com/mperham/sidekiq/wiki/Using-Redis#complete-control
