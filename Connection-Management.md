@@ -9,10 +9,7 @@ module RedisConnection
   extend self
 
   def redis_config
-    @redis_config ||= Rails.application.config_for(:redis).merge(
-      # per https://devcenter.heroku.com/articles/securing-heroku-redis
-      ssl_params: {verify_mode: OpenSSL::SSL::VERIFY_NONE},
-    )
+    @redis_config ||= Rails.application.config_for(:redis)
   end
 
   def current
